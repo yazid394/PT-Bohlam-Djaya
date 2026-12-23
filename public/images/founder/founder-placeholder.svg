@@ -1,0 +1,23 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500" role="img" aria-label="Founder photo placeholder">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#112240"/>
+      <stop offset="100%" stop-color="#0A192F"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#0EA5A4" stop-opacity="0.15"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="1500" fill="url(#bg)"/>
+  <ellipse cx="760" cy="420" rx="340" ry="260" fill="url(#glow)"/>
+  <ellipse cx="360" cy="1120" rx="320" ry="220" fill="#0EA5A4" fill-opacity="0.08"/>
+  <path d="M120 1180 C 280 1040, 460 1020, 620 1100 C 780 1180, 940 1160, 1080 1040" fill="none" stroke="#38BDF8" stroke-opacity="0.25" stroke-width="2"/>
+  <path d="M120 1230 C 300 1100, 470 1080, 640 1160 C 800 1235, 950 1210, 1080 1100" fill="none" stroke="#0EA5A4" stroke-opacity="0.22" stroke-width="1.5"/>
+  <circle cx="600" cy="560" r="170" fill="#1B2F4A" stroke="#38BDF8" stroke-opacity="0.25" stroke-width="2"/>
+  <circle cx="600" cy="510" r="72" fill="#243B5A"/>
+  <ellipse cx="600" cy="760" rx="150" ry="120" fill="#243B5A"/>
+  <text x="600" y="980" font-family="Georgia,serif" font-size="44" fill="#F1F5F9" text-anchor="middle">Founder Photo Placeholder</text>
+  <text x="600" y="1035" font-family="Arial,sans-serif" font-size="24" fill="#94A3B8" text-anchor="middle">Ganti dengan foto asli: public/images/founder/founder-portrait.jpg</text>
+  <text x="600" y="1072" font-family="Arial,sans-serif" font-size="20" fill="#94A3B8" text-anchor="middle">(Rekomendasi rasio 4:5, min 1200px, pencahayaan natural)</text>
+</svg>

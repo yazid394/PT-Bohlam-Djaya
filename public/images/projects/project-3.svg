@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F4F8FB"/>
+      <stop offset="100%" stop-color="#E3F2FA"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#bg3)"/>
+  <circle cx="980" cy="300" r="240" fill="#0EA5A4" fill-opacity="0.08"/>
+  <path d="M0 740 C 240 660, 460 660, 700 720 C 940 780, 1200 770, 1600 690 L1600 1000 L0 1000 Z" fill="#0A192F" fill-opacity="0.05"/>
+  <path d="M180 560 C 340 460, 520 470, 660 540 C 800 610, 980 600, 1120 500" fill="none" stroke="#0EA5A4" stroke-opacity="0.32" stroke-width="2"/>
+  <path d="M180 600 C 340 500, 520 510, 660 580 C 800 650, 980 640, 1120 540" fill="none" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.5"/>
+  <text x="120" y="220" font-family="Georgia,serif" font-size="56" fill="#0F172A">Studi Kasus 03</text>
+  <text x="120" y="280" font-family="Arial,sans-serif" font-size="24" fill="#475569">Placeholder visual proyek — ganti dengan foto asli di public/images/projects/</text>
+  <text x="120" y="860" font-family="Arial,sans-serif" font-size="20" fill="#475569" letter-spacing="4">PT BOHLAM DJAYA</text>
+</svg>
