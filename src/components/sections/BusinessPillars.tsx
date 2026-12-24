@@ -1,111 +1,153 @@
 "use client";
 
 import { useState } from "react";
-import { Reveal } from "@/components/motion/Reveal";
+import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/Badge";
+import { Reveal } from "@/components/motion/Reveal";
 import type { Dictionary } from "@/types";
 
-type Props = {
-  dict: Dictionary;
-};
+type Props = { dict: Dictionary };
 
-const shapes = [
-  "M220 40 C 320 20, 390 90, 380 180 C 370 280, 290 360, 200 350 C 100 340, 40 270, 50 180 C 60 90, 130 60, 220 40 Z",
-  "M210 30 C 330 50, 400 140, 360 230 C 320 320, 240 370, 150 340 C 70 310, 30 220, 60 140 C 90 60, 130 20, 210 30 Z",
-  "M240 50 C 340 70, 390 150, 370 240 C 350 330, 260 360, 170 340 C 80 320, 40 240, 70 150 C 100 70, 150 30, 240 50 Z",
-  "M200 35 C 300 25, 385 100, 375 200 C 365 300, 280 365, 190 350 C 90 335, 35 255, 55 165 C 75 75, 120 45, 200 35 Z",
+const blobPaths = [
+  "M420,210 C430,300 390,390 300,420 C210,450 120,400 90,320 C60,240 90,150 170,110 C250,70 410,120 420,210 Z",
+  "M430,250 C420,340 360,420 270,430 C180,440 100,380 80,290 C60,200 110,110 200,90 C290,70 440,160 430,250 Z",
+  "M410,190 C450,280 420,380 330,430 C240,480 130,420 90,330 C50,240 90,140 180,100 C270,60 370,100 410,190 Z",
+  "M440,230 C430,330 370,400 280,430 C190,460 100,400 80,300 C60,200 120,110 210,90 C300,70 450,130 440,230 Z",
 ];
+
+const accentColors = ["#0EA5A4", "#38BDF8", "#0F766E", "#2DD4BF"];
 
 export function BusinessPillars({ dict }: Props) {
   const t = dict.pillars;
   const [active, setActive] = useState(0);
   const pillar = t.items[active];
+  const path = blobPaths[active % blobPaths.length];
+  const accent = accentColors[active % accentColors.length];
 
   return (
-    <section id="pillars" className="bg-mist px-6 py-24 text-text-dark sm:px-8 sm:py-32">
+    <section id="pillars" data-nav-theme="light" className="bg-[#F4F8FB] px-6 py-24 text-[#0F172A] sm:px-8 sm:py-32">
       <div className="mx-auto max-w-7xl">
-        <Reveal>
-          <Badge>{t.eyebrow}</Badge>
-        </Reveal>
-        <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_0.9fr] lg:items-end">
-          <Reveal delay={80}>
-            <h2 className="font-display text-4xl font-semibold leading-tight tracking-[-0.02em] sm:text-5xl">{t.title}</h2>
-          </Reveal>
+        <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-end">
+          <div>
+            <Reveal><Badge>{t.eyebrow}</Badge></Reveal>
+            <Reveal delay={80}>
+              <h2 className="mt-6 font-display text-[clamp(2.25rem,4.8vw,3.4rem)] font-semibold leading-[1.12] tracking-[-0.02em] text-[#0F172A]">
+                {t.title}
+              </h2>
+            </Reveal>
+          </div>
           <Reveal delay={140}>
-            <p className="max-w-xl text-base leading-8 text-text-dark-muted">{t.description}</p>
+            <p className="max-w-2xl text-base leading-[1.8] text-[#1E293B] sm:text-[17px]">{t.description}</p>
           </Reveal>
         </div>
 
         <div className="mt-14 grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
-          {/* Pillar list */}
-          <div className="border-t border-midnight/10">
-            {t.items.map((item, i) => {
-              const isActive = i === active;
-              return (
-                <button
-                  key={item.id}
-                  type="button"
-                  onClick={() => setActive(i)}
-                  className="group flex w-full items-start gap-5 border-b border-midnight/10 py-6 text-left"
-                >
-                  <span className={`font-mono text-[11px] font-semibold tracking-[0.16em] transition-colors ${isActive ? "text-teal" : "text-text-dark-muted"}`}>
-                    0{i + 1}
-                  </span>
-                  <div className="flex-1">
-                    <p className={`font-display text-2xl font-semibold transition-colors sm:text-[1.7rem] ${isActive ? "text-text-dark" : "text-text-dark-muted group-hover:text-text-dark"}`}>
-                      {item.label}
-                    </p>
-                  </div>
-                  <span className={`mt-2 h-2.5 w-2.5 rounded-full transition-all ${isActive ? "scale-100 bg-teal" : "scale-75 bg-midnight/15 group-hover:bg-midnight/30"}`} />
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Detail + organic shape */}
-          <Reveal delay={120} className="relative overflow-hidden rounded-[2.5rem] bg-white/55 p-8 ring-1 ring-midnight/5 sm:p-10">
-            <div className="pointer-events-none absolute -right-10 -top-10 h-64 w-64">
-              <svg viewBox="0 0 420 420" className="h-full w-full" aria-hidden="true">
-                <defs>
-                  <linearGradient id="pillarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#0EA5A4" stopOpacity="0.35" />
-                    <stop offset="100%" stopColor="#38BDF8" stopOpacity="0.25" />
-                  </linearGradient>
-                </defs>
-                {shapes.map((d, i) => (
-                  <path
-                    key={i}
-                    d={d}
-                    fill={i === active ? "url(#pillarGrad)" : "transparent"}
-                    stroke={i === active ? "rgba(14,165,164,0.45)" : "transparent"}
-                    strokeWidth="1"
-                    style={{
-                      opacity: i === active ? 1 : 0,
-                      transform: i === active ? "scale(1) rotate(0deg)" : "scale(0.92) rotate(-6deg)",
-                      transformOrigin: "210px 210px",
-                      transition: "opacity 500ms ease, transform 700ms cubic-bezier(0.22,1,0.36,1)",
-                    }}
-                  />
-                ))}
-                <circle cx="210" cy="210" r="34" fill="rgba(244,248,251,0.9)" stroke="rgba(14,165,164,0.25)" />
-                <circle cx="210" cy="210" r="5" fill="#0EA5A4" />
-              </svg>
+          <Reveal delay={100}>
+            <div className="divide-y divide-[#0F172A]/10 border-y border-[#0F172A]/10">
+              {t.items.map((item, i) => {
+                const isActive = i === active;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setActive(i)}
+                    className={cn(
+                      "group flex w-full items-start gap-5 py-6 text-left transition-all duration-300 ease-out",
+                      isActive ? "opacity-100" : "opacity-70 hover:opacity-100",
+                    )}
+                    aria-pressed={isActive}
+                  >
+                    <span className={cn(
+                      "mt-1 font-mono text-[13px] font-semibold tracking-[0.08em] transition-colors duration-300",
+                      isActive ? "text-[#0F766E]" : "text-[#475569]",
+                    )}>
+                      0{i + 1}
+                    </span>
+                    <span className="min-w-0 flex-1">
+                      <span className="flex items-center justify-between gap-4">
+                        <span className={cn(
+                          "font-display text-[24px] font-semibold leading-[1.25] tracking-[-0.01em] transition-colors duration-300 sm:text-[28px]",
+                          isActive ? "text-[#0F172A]" : "text-[#475569] group-hover:text-[#0F172A]",
+                        )}>
+                          {item.label}
+                        </span>
+                        <span className={cn(
+                          "inline-flex h-9 w-9 flex-none items-center justify-center rounded-full border transition-all duration-300",
+                          isActive ? "border-[#0EA5A4]/30 bg-[#0EA5A4]/10 text-[#0F766E] rotate-45" : "border-[#0F172A]/10 text-[#475569]",
+                        )}>
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/></svg>
+                        </span>
+                      </span>
+                      <span className={cn(
+                        "mt-3 block overflow-hidden text-[16px] leading-[1.75] text-[#1E293B] transition-all duration-300",
+                        isActive ? "max-h-96 opacity-100" : "max-h-0 opacity-0",
+                      )}>
+                        <span className="block pb-1">{item.description}</span>
+                        <span className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+                          {item.points.map((pt) => (
+                            <span key={pt} className="inline-flex items-center gap-2 font-mono text-[13px] font-semibold tracking-[0.02em] text-[#475569]">
+                              <span className="h-1.5 w-1.5 rounded-full bg-[#0EA5A4]" />
+                              {pt}
+                            </span>
+                          ))}
+                        </span>
+                      </span>
+                    </span>
+                  </button>
+                );
+              })}
             </div>
+          </Reveal>
 
-            <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-teal">
-              0{active + 1} / {pillar.label}
-            </p>
-            <h3 className="mt-5 max-w-md font-display text-3xl font-semibold leading-tight text-text-dark sm:text-4xl">
-              {pillar.title}
-            </h3>
-            <p className="mt-6 max-w-lg text-[15px] leading-8 text-text-dark-muted">{pillar.description}</p>
-            <div className="mt-8 space-y-4">
-              {pillar.points.map((point) => (
-                <div key={point} className="flex items-start gap-4 border-t border-midnight/8 pt-4">
-                  <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-teal" />
-                  <span className="text-sm leading-7 text-text-dark">{point}</span>
+          <Reveal delay={160}>
+            <div className="relative mx-auto w-full max-w-[560px]">
+              <div className="relative aspect-square">
+                <svg viewBox="0 0 500 500" className="h-full w-full" role="img" aria-label={pillar.title}>
+                  <defs>
+                    <linearGradient id="pillarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor={accent} stopOpacity="0.22" />
+                      <stop offset="100%" stopColor="#38BDF8" stopOpacity="0.10" />
+                    </linearGradient>
+                  </defs>
+                  <g>
+                    <path d={path} fill="url(#pillarGrad)" style={{ transition: "d 700ms cubic-bezier(0.22, 1, 0.36, 1), fill 500ms ease" }} />
+                    <path d={path} fill="none" stroke={accent} strokeOpacity="0.35" strokeWidth="1.5" style={{ transition: "d 700ms cubic-bezier(0.22, 1, 0.36, 1), stroke 500ms ease" }} />
+                  </g>
+                  {/* inner orbit */}
+                  <circle cx="250" cy="250" r="130" fill="none" stroke="#0F172A" strokeOpacity="0.06" strokeWidth="1" strokeDasharray="5 10">
+                    <animateTransform attributeName="transform" type="rotate" from="0 250 250" to="360 250 250" dur="28s" repeatCount="indefinite" />
+                  </circle>
+                  <circle cx="250" cy="250" r="88" fill="#FFFFFF" fillOpacity="0.72" stroke="#0F172A" strokeOpacity="0.06" />
+                  <text x="250" y="238" textAnchor="middle" fill="#475569" fontSize="10" fontWeight="600" letterSpacing="2" style={{ fontFamily: "var(--font-mono), monospace" }}>
+                    FOKUS PILAR
+                  </text>
+                  <text x="250" y="268" textAnchor="middle" fill="#0F172A" fontSize="24" fontWeight="600" style={{ fontFamily: "var(--font-display), serif" }}>
+                    {pillar.label}
+                  </text>
+                  <text x="250" y="292" textAnchor="middle" fill="#0F766E" fontSize="10" fontWeight="600" letterSpacing="1.5" style={{ fontFamily: "var(--font-mono), monospace" }}>
+                    PT BOHLAM DJAYA
+                  </text>
+
+                  {/* floating dots */}
+                  <circle cx="120" cy="150" r="5" fill="#0EA5A4" fillOpacity="0.6">
+                    <animate attributeName="cy" values="150;142;150" dur="5s" repeatCount="indefinite" />
+                  </circle>
+                  <circle cx="390" cy="340" r="7" fill="#38BDF8" fillOpacity="0.45">
+                    <animate attributeName="cy" values="340;332;340" dur="6s" repeatCount="indefinite" />
+                  </circle>
+                  <circle cx="350" cy="130" r="4" fill="#0F172A" fillOpacity="0.12">
+                    <animate attributeName="cy" values="130;136;130" dur="4.5s" repeatCount="indefinite" />
+                  </circle>
+                </svg>
+
+                <div className="mt-2 rounded-[1.75rem] bg-white/75 p-6 ring-1 ring-[#0F172A]/[0.06]">
+                  <p className="font-mono text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0F766E]">Pilar aktif</p>
+                  <h3 className="mt-3 font-display text-[26px] font-semibold leading-[1.25] tracking-[-0.01em] text-[#0F172A]">
+                    {pillar.title}
+                  </h3>
+                  <p className="mt-3 text-[16px] leading-[1.8] text-[#1E293B]">{pillar.description}</p>
                 </div>
-              ))}
+              </div>
             </div>
           </Reveal>
         </div>

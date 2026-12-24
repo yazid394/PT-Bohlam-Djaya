@@ -13,20 +13,22 @@ export function createMetadata({
     title,
     description,
     applicationName: siteConfig.name,
+    alternates: {
+      canonical: "/",
+    },
     openGraph: {
       title,
       description,
       url: siteConfig.url,
       siteName: siteConfig.name,
       locale: "id_ID",
-      alternateLocale: "en_US",
       type: "website",
       images: [
         {
           url: siteConfig.ogImage,
           width: 1200,
           height: 630,
-          alt: `${siteConfig.name} company profile`,
+          alt: "PT BOHLAM DJAYA company profile",
         },
       ],
     },
@@ -39,6 +41,9 @@ export function createMetadata({
     robots: {
       index: true,
       follow: true,
+    },
+    icons: {
+      icon: "/favicon.ico",
     },
   };
 }

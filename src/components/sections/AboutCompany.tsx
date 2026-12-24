@@ -1,153 +1,126 @@
-"use client";
-
-import { useState } from "react";
-import { CountUp } from "@/components/motion/CountUp";
 import { Reveal } from "@/components/motion/Reveal";
+import { CountUp } from "@/components/motion/CountUp";
 import { Badge } from "@/components/ui/Badge";
 import type { Dictionary, Locale } from "@/types";
 
-type AboutProps = {
+type Props = {
   dict: Dictionary;
   locale: Locale;
 };
 
-export function AboutCompany({ dict, locale }: AboutProps) {
+export function AboutCompany({ dict, locale }: Props) {
   const t = dict.about;
-  const [active, setActive] = useState(0);
-
   return (
-    <section id="about" className="relative overflow-hidden bg-mist px-6 py-24 text-text-dark sm:px-8 sm:py-32">
-      {/* soft decorative curve */}
-      <div className="pointer-events-none absolute -right-20 top-10 h-72 w-72 rounded-full bg-ice-tint/70 blur-3xl" />
-      <svg className="pointer-events-none absolute left-0 top-24 hidden w-[420px] text-teal/15 lg:block" viewBox="0 0 420 420" fill="none" aria-hidden="true">
-        <path d="M10 210 C 60 80, 180 40, 250 120 C 320 200, 360 180, 410 120" stroke="currentColor" strokeWidth="1.2" />
-        <path d="M10 260 C 80 140, 180 120, 260 180 C 340 240, 370 240, 410 200" stroke="currentColor" strokeWidth="1" />
-      </svg>
-
-      <div className="relative mx-auto max-w-7xl">
-        <Reveal>
-          <Badge>{t.eyebrow}</Badge>
-        </Reveal>
-        <div className="mt-6 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
-          <Reveal delay={80}>
-            <h2 className="font-display text-4xl font-semibold leading-tight tracking-[-0.02em] text-text-dark sm:text-5xl">
-              {t.title}
-            </h2>
-          </Reveal>
+    <section id="about" data-nav-theme="light" className="relative overflow-hidden bg-[#F4F8FB] px-6 py-24 text-[#0F172A] sm:px-8 sm:py-32">
+      <div className="pointer-events-none absolute left-[-6rem] top-24 h-72 w-72 rounded-full bg-[#E0F2FE] blur-3xl" />
+      <div className="mx-auto max-w-7xl">
+        <div className="grid gap-10 lg:grid-cols-[1fr_0.9fr] lg:items-end">
+          <div>
+            <Reveal><Badge>{t.eyebrow}</Badge></Reveal>
+            <Reveal delay={80}>
+              <h2 className="mt-6 max-w-3xl font-display text-[clamp(2.25rem,4.8vw,3.4rem)] font-semibold leading-[1.12] tracking-[-0.02em] text-[#0F172A]">
+                {t.title}
+              </h2>
+            </Reveal>
+          </div>
           <Reveal delay={140}>
-            <p className="max-w-xl text-base leading-8 text-text-dark-muted">{t.description}</p>
+            <p className="max-w-2xl text-base leading-[1.8] text-[#1E293B] sm:text-[17px]">{t.description}</p>
           </Reveal>
         </div>
 
-        <div className="mt-16 grid gap-14 lg:grid-cols-[0.95fr_1.05fr]">
-          {/* Left: vision/mission/values */}
-          <div className="space-y-10">
-            <Reveal delay={100}>
-              <div className="space-y-4">
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-teal">{t.visionTitle}</p>
-                <p className="max-w-lg text-lg leading-8 text-text-dark">{t.vision}</p>
+        <div className="mt-14 grid gap-10 lg:grid-cols-[0.95fr_1.05fr]">
+          <Reveal delay={100}>
+            <div className="rounded-[2rem] bg-white/75 p-8 ring-1 ring-[#0F172A]/[0.06] shadow-[0_10px_40px_rgba(10,25,47,0.05)] sm:p-10">
+              <p className="font-mono text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0F766E]">{t.storyTitle}</p>
+              <div className="mt-6 space-y-5">
+                {t.story.map((p) => (
+                  <p key={p} className="text-base leading-[1.85] text-[#1E293B] sm:text-[17px]">{p}</p>
+                ))}
               </div>
-            </Reveal>
-            <div className="hairline" />
+              <div className="mt-10 grid grid-cols-2 gap-6 sm:grid-cols-4">
+                {t.metrics.map((m) => (
+                  <div key={m.label} className="border-t border-[#0F172A]/10 pt-4">
+                    <p className="font-display text-[2rem] font-semibold leading-none tracking-[-0.02em] text-[#0A192F]">
+                      <CountUp value={m.value} prefix={m.prefix} suffix={m.suffix} locale={locale} />
+                    </p>
+                    <p className="mt-3 text-[14px] font-medium leading-6 text-[#475569]">{m.label}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Reveal>
+
+          <div className="space-y-8">
             <Reveal delay={140}>
-              <div className="space-y-4">
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-teal">{t.missionTitle}</p>
-                <ul className="space-y-4">
-                  {t.mission.map((m, i) => (
-                    <li key={i} className="flex gap-4 text-[15px] leading-7 text-text-dark-muted">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-teal" />
-                      <span>{m}</span>
-                    </li>
-                  ))}
-                </ul>
+              <div className="grid gap-8 sm:grid-cols-2">
+                <div>
+                  <p className="font-mono text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0F766E]">{t.visionTitle}</p>
+                  <p className="mt-4 text-base leading-[1.8] text-[#1E293B] sm:text-[17px]">{t.vision}</p>
+                </div>
+                <div>
+                  <p className="font-mono text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0F766E]">{t.missionTitle}</p>
+                  <ul className="mt-4 space-y-3">
+                    {t.mission.map((m) => (
+                      <li key={m} className="flex items-start gap-3 text-[16px] leading-[1.75] text-[#1E293B]">
+                        <span className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-[#0EA5A4]" />
+                        <span>{m}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
             </Reveal>
-            <div className="hairline" />
+
             <Reveal delay={180}>
-              <div>
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-teal">{t.valuesTitle}</p>
-                <div className="mt-6 grid gap-8 sm:grid-cols-3">
+              <div className="hairline" />
+              <div className="pt-8">
+                <p className="font-mono text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0F766E]">{t.valuesTitle}</p>
+                <div className="mt-6 grid gap-6 sm:grid-cols-3">
                   {t.values.map((v) => (
                     <div key={v.title}>
-                      <h3 className="font-display text-xl font-semibold text-text-dark">{v.title}</h3>
-                      <p className="mt-2 text-sm leading-7 text-text-dark-muted">{v.description}</p>
+                      <h3 className="font-display text-[22px] font-semibold leading-[1.25] text-[#0F172A]">{v.title}</h3>
+                      <p className="mt-3 text-[15px] leading-[1.75] text-[#475569]">{v.description}</p>
                     </div>
                   ))}
                 </div>
               </div>
             </Reveal>
           </div>
+        </div>
 
-          {/* Right: timeline interactive */}
-          <Reveal delay={160} className="lg:pl-6">
+        <div className="mt-16 grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+          <Reveal delay={100}>
             <div>
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-teal">{t.timelineTitle}</p>
+              <p className="font-mono text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0F766E]">{t.timelineTitle}</p>
               <div className="mt-8 space-y-0">
-                {t.timeline.map((item, i) => {
-                  const isActive = i === active;
-                  return (
-                    <button
-                      key={item.year + i}
-                      type="button"
-                      onClick={() => setActive(i)}
-                      className="group grid w-full grid-cols-[72px_1fr] gap-4 border-t border-midnight/10 py-5 text-left transition-colors first:border-t-0"
-                    >
-                      <span className={`font-mono text-sm font-semibold tracking-[0.08em] transition-colors ${isActive ? "text-teal" : "text-text-dark-muted group-hover:text-text-dark"}`}>
-                        {item.year}
-                      </span>
-                      <div>
-                        <p className={`text-base font-semibold transition-colors ${isActive ? "text-text-dark" : "text-text-dark-muted group-hover:text-text-dark"}`}>
-                          {item.title}
-                        </p>
-                        <div
-                          className="overflow-hidden transition-all duration-300"
-                          style={{ maxHeight: isActive ? 120 : 0, opacity: isActive ? 1 : 0 }}
-                        >
-                          <p className="pt-2 text-sm leading-7 text-text-dark-muted">{item.description}</p>
-                        </div>
-                      </div>
-                    </button>
-                  );
-                })}
+                {t.timeline.map((item) => (
+                  <div key={item.year} className="grid gap-3 border-t border-[#0F172A]/10 py-6 sm:grid-cols-[100px_1fr] sm:gap-6">
+                    <p className="font-mono text-[14px] font-semibold tracking-[0.06em] text-[#0F766E]">{item.year}</p>
+                    <div>
+                      <h3 className="font-display text-[22px] font-semibold leading-[1.3] text-[#0F172A]">{item.title}</h3>
+                      <p className="mt-2 text-[16px] leading-[1.75] text-[#475569]">{item.description}</p>
+                    </div>
+                  </div>
+                ))}
+                <div className="border-t border-[#0F172A]/10" />
               </div>
             </div>
           </Reveal>
+
+          <Reveal delay={160}>
+            <div className="rounded-[2rem] bg-[#0A192F] p-8 text-[#F8FAFC] sm:p-10">
+              <p className="font-mono text-[13px] font-semibold uppercase tracking-[0.08em] text-[#7DD3FC]">{t.legalTitle}</p>
+              <dl className="mt-8 space-y-5">
+                {t.legal.map((row) => (
+                  <div key={row.label} className="border-b border-white/10 pb-4 last:border-0 last:pb-0">
+                    <dt className="font-mono text-[13px] font-semibold uppercase tracking-[0.06em] text-[#CBD5E1]">{row.label}</dt>
+                    <dd className="mt-2 text-[16px] leading-[1.75] text-[#F8FAFC]">{row.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          </Reveal>
         </div>
-
-        {/* Metrics */}
-        <Reveal delay={120}>
-          <div className="mt-16 border-t border-midnight/10 pt-10">
-            <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-              {t.metrics.map((m) => (
-                <div key={m.label}>
-                  <p className="font-display text-4xl font-semibold tracking-[-0.02em] text-text-dark sm:text-5xl">
-                    <CountUp value={m.value} prefix={m.prefix} suffix={m.suffix} locale={locale} />
-                  </p>
-                  <p className="mt-3 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-text-dark-muted">
-                    {m.label}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </Reveal>
-
-        {/* Legal */}
-        <Reveal delay={160}>
-          <div className="mt-14 grid gap-6 rounded-[2rem] bg-white/60 p-6 ring-1 ring-midnight/5 sm:p-8 lg:grid-cols-[220px_1fr]">
-            <div>
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-teal">{t.legalTitle}</p>
-            </div>
-            <div className="grid gap-5 sm:grid-cols-2">
-              {t.legal.map((item) => (
-                <div key={item.label}>
-                  <p className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-text-dark-muted">{item.label}</p>
-                  <p className="mt-2 text-sm leading-7 text-text-dark">{item.value}</p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </Reveal>
       </div>
     </section>
   );
