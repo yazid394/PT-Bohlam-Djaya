@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { SERVICE_PACKAGES } from "@/data/packages";
 
 export const runtime = "nodejs";
 
@@ -13,6 +14,7 @@ type RFQPayload = {
   locale?: unknown;
   source?: unknown;
   website?: unknown; // honeypot
+  botcheck?: unknown;
 };
 
 type RateBucket = { count: number; resetAt: number };
@@ -25,17 +27,11 @@ const rateBuckets = new Map<string, RateBucket>();
 let lastRateCleanup = 0;
 
 const ALLOWED_SERVICES = new Set<string>([
-  "Paket Hemat (Rp799.000)",
-  "Paket Bisnis (Rp2.499.000)",
-  "Paket Custom (Mulai Rp4.500.000)",
-  "Paket Maintenance (Rp350.000)",
-  "Belum yakin, butuh saran",
-  // Accept raw IDs for compatibility
-  "hemat",
-  "bisnis",
-  "custom",
-  "maintenance",
+  ...SERVICE_PACKAGES.flatMap((pkg) => [pkg.id, pkg.name, `${pkg.name} (${pkg.price})`]),
   "belum-yakin",
+  "Belum yakin, butuh saran",
+  "konsultasi",
+  "Konsultasi",
 ]);
 
 function getClientIp(request: Request) {
@@ -66,8 +62,7 @@ function isRateLimited(ip: string) {
     return false;
   }
   existing.count += 1;
-  if (existing.count > RATE_LIMIT_MAX) return true;
-  return false;
+  return existing.count > RATE_LIMIT_MAX;
 }
 
 function isJsonRequest(request: Request) {
@@ -76,16 +71,17 @@ function isJsonRequest(request: Request) {
 }
 
 function hasValidOrigin(request: Request) {
-  // In production, if Origin is present it must match the request host.
   if (process.env.NODE_ENV !== "production") return true;
   const origin = request.headers.get("origin");
-  if (!origin) return true; // same-origin/non-browser requests may omit Origin
+  if (!origin) return true;
   const host = request.headers.get("x-forwarded-host") || request.headers.get("host");
   if (!host) return false;
   try {
     const originUrl = new URL(origin);
-    // host may contain port; origin.host also contains port when present
-    const allowedHosts = host.split(",").map((h) => h.trim().toLowerCase()).filter(Boolean);
+    const allowedHosts = host
+      .split(",")
+      .map((h) => h.trim().toLowerCase())
+      .filter(Boolean);
     return allowedHosts.includes(originUrl.host.toLowerCase());
   } catch {
     return false;
@@ -94,7 +90,6 @@ function hasValidOrigin(request: Request) {
 
 function asTrimmedString(value: unknown, maxLen: number) {
   if (typeof value !== "string") return null;
-  // Remove control chars (incl. CR/LF) to prevent header/log injection, then trim/collapse spaces.
   const cleaned = value
     .replace(/[\u0000-\u001F\u007F]+/g, " ")
     .replace(/\s+/g, " ")
@@ -104,7 +99,6 @@ function asTrimmedString(value: unknown, maxLen: number) {
 
 function asRawMessage(value: unknown, maxLen: number) {
   if (typeof value !== "string") return null;
-  // Preserve line breaks in message but strip other control chars.
   const cleaned = value
     .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]+/g, "")
     .replace(/\r\n?/g, "\n")
@@ -113,7 +107,6 @@ function asRawMessage(value: unknown, maxLen: number) {
 }
 
 function isValidEmail(value: string) {
-  // Strict, safe email check (no spaces/newlines; reasonable chars only).
   return /^[A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]{1,64}@[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?)+$/.test(
     value
   );
@@ -186,17 +179,30 @@ export async function POST(request: Request) {
 
   const body = rawBody as RFQPayload;
 
-  // Reject unexpected non-string types for known fields (basic prototype pollution / type confusion guard).
-  for (const key of ["name", "company", "brand", "email", "service", "timeline", "message", "locale", "source", "website"] as const) {
+  // Reject unexpected non-string types for known fields (basic type confusion guard).
+  for (const key of [
+    "name",
+    "company",
+    "brand",
+    "email",
+    "service",
+    "timeline",
+    "message",
+    "locale",
+    "source",
+    "website",
+    "botcheck",
+  ] as const) {
     const v = body[key];
-    if (v !== undefined && typeof v !== "string") {
+    if (v !== undefined && typeof v !== "string" && typeof v !== "boolean") {
       return badRequest("Format data tidak valid.");
     }
   }
 
   // Honeypot: reject quietly (no mechanism detail).
   const honeypot = asTrimmedString(body.website, 200);
-  if (honeypot) {
+  const botcheck = body.botcheck === true || (typeof body.botcheck === "string" && body.botcheck.trim().length > 0 && body.botcheck !== "false");
+  if (honeypot || botcheck) {
     return badRequest("Permintaan tidak dapat diproses.");
   }
 
@@ -207,23 +213,38 @@ export async function POST(request: Request) {
   const message = asRawMessage(body.message, 2000) ?? "";
   const locale = body.locale === "en" ? "en" : "id";
 
-  const errors: string[] = [];
-  if (!name) errors.push("name");
-  if (!email || !isValidEmail(email)) errors.push("email");
-  if (!service || !ALLOWED_SERVICES.has(service)) errors.push("service");
-  if (!message || message.length < 10) errors.push("message");
+  const fieldErrors: string[] = [];
+  const messages: string[] = [];
 
-  // brand is optional; no error when empty
+  if (!name) {
+    fieldErrors.push("name");
+    messages.push(locale === "en" ? "Name is required." : "Nama lengkap wajib diisi.");
+  }
+  if (!email) {
+    fieldErrors.push("email");
+    messages.push(locale === "en" ? "Email is required." : "Email aktif wajib diisi.");
+  } else if (!isValidEmail(email)) {
+    fieldErrors.push("email");
+    messages.push(locale === "en" ? "Email format is invalid." : "Format email tidak valid.");
+  }
+  if (!service || !ALLOWED_SERVICES.has(service)) {
+    fieldErrors.push("service");
+    messages.push(locale === "en" ? "Selected package is not recognized." : "Pilihan paket tidak dikenali.");
+  }
+  if (!message) {
+    fieldErrors.push("message");
+    messages.push(locale === "en" ? "Message is required." : "Pesan kebutuhan wajib diisi.");
+  } else if (message.length < 10) {
+    fieldErrors.push("message");
+    messages.push(locale === "en" ? "Message must be at least 10 characters." : "Pesan minimal 10 karakter.");
+  }
 
-  if (errors.length > 0) {
+  if (fieldErrors.length > 0) {
     return NextResponse.json(
       {
         ok: false,
-        message:
-          locale === "en"
-            ? "Please complete the required fields correctly."
-            : "Mohon lengkapi field wajib dengan benar.",
-        fields: errors,
+        message: messages[0] || (locale === "en" ? "Please check the form fields." : "Mohon periksa kembali isian formulir."),
+        fields: fieldErrors,
       },
       { status: 400 }
     );
@@ -231,7 +252,6 @@ export async function POST(request: Request) {
 
   const ticketId = makeTicketId();
 
-  // Do not log raw PII. Only minimal operational log.
   console.info("[RFQ] validated", { ticketId, hasBrand: Boolean(brand), locale });
 
   return NextResponse.json({

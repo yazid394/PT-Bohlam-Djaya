@@ -73,7 +73,7 @@ function buildWeb3FormsMessage(params: {
 
 export function ContactSection({ selectedPackageId, selectionTimestamp }: Props) {
   const [form, setForm] = useState<FormState>(INITIAL);
-  const [honeypot, setHoneypot] = useState("");
+  const [botcheck, setBotcheck] = useState(false);
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [feedback, setFeedback] = useState("");
@@ -148,7 +148,6 @@ export function ContactSection({ selectedPackageId, selectionTimestamp }: Props)
     const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
     if (!accessKey) {
       setStatus("error");
-      setCooldownUntil(Date.now() + 15_000);
       setFeedback(
         "Layanan pengiriman formulir belum dikonfigurasi (NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY kosong). Silakan hubungi kami lewat WhatsApp Business sementara waktu."
       );
@@ -156,12 +155,11 @@ export function ContactSection({ selectedPackageId, selectionTimestamp }: Props)
       return;
     }
 
-    // Honeypot terisi = indikasi bot. Jangan kirim, jangan tampilkan sukses palsu.
-    if (honeypot.trim()) {
+    // Honeypot/botcheck terisi = indikasi bot. Jangan kirim.
+    if (botcheck) {
       setStatus("error");
-      setCooldownUntil(Date.now() + 15_000);
       setFeedback("Pengiriman tidak dapat diproses. Silakan coba lagi atau hubungi WhatsApp Business.");
-      console.error("[RFQ] Blocked submission: honeypot was filled.");
+      console.error("[RFQ] Blocked submission: botcheck triggered.");
       return;
     }
 
@@ -177,7 +175,8 @@ export function ContactSection({ selectedPackageId, selectionTimestamp }: Props)
         message: form.message.trim(),
         locale: "id" as const,
         source: "website-contact-form",
-        website: honeypot,
+        website: "",
+        botcheck: false,
       };
 
       // Langkah 1: validasi + terbitkan ticketId via server
@@ -192,7 +191,6 @@ export function ContactSection({ selectedPackageId, selectionTimestamp }: Props)
 
       if (!res.ok || !data?.ok || !data.ticketId) {
         setStatus("error");
-      setCooldownUntil(Date.now() + 15_000);
         setFeedback(
           data?.message || "Formulir belum bisa divalidasi. Coba lagi atau hubungi WhatsApp Business."
         );
@@ -234,7 +232,6 @@ export function ContactSection({ selectedPackageId, selectionTimestamp }: Props)
           web3Result?.message ||
           "Pesan belum berhasil terkirim saat ini. Silakan coba lagi, atau langsung hubungi kami lewat WhatsApp Business.";
         setStatus("error");
-      setCooldownUntil(Date.now() + 15_000);
         setFeedback(errMsg);
         console.error("[RFQ] Web3Forms submit failed:", {
           status: web3Res.status,
@@ -251,12 +248,11 @@ export function ContactSection({ selectedPackageId, selectionTimestamp }: Props)
       );
       setTicket(ticketId);
       setForm(INITIAL);
-      setHoneypot("");
-      setCooldownUntil(Date.now() + 20_000);
+      setBotcheck(false);
+      setCooldownUntil(Date.now() + 10_000);
     } catch (err) {
       console.error("[RFQ] Unexpected submit error:", err);
       setStatus("error");
-      setCooldownUntil(Date.now() + 15_000);
       setFeedback("Terjadi kendala jaringan. Silakan coba lagi atau hubungi WhatsApp Business.");
     }
   };
@@ -288,18 +284,17 @@ export function ContactSection({ selectedPackageId, selectionTimestamp }: Props)
           {/* Left: form */}
           <div className="rounded-[28px] border-[1.5px] border-[#E2E8F0] bg-white p-6 shadow-[0_8px_30px_rgba(15,23,42,0.04)] sm:p-8">
             <form onSubmit={onSubmit} className="space-y-5">
-              {/* Honeypot */}
+              {/* Honeypot anti-bot (jangan diisi user normal) */}
               <div className="absolute -left-[9999px] top-auto h-0 w-0 overflow-hidden" aria-hidden="true">
-                <label htmlFor="website">Website</label>
+                <label htmlFor="botcheck">Jangan centang field ini</label>
                 <input
-                  id="website"
-                  name="website"
-                  type="text"
+                  id="botcheck"
+                  name="botcheck"
+                  type="checkbox"
                   tabIndex={-1}
-                  autoComplete="new-password"
-                  aria-hidden="true"
-                  value={honeypot}
-                  onChange={(e) => setHoneypot(e.target.value)}
+                  autoComplete="off"
+                  checked={botcheck}
+                  onChange={(e) => setBotcheck(e.target.checked)}
                 />
               </div>
 
