@@ -79,6 +79,22 @@ export function ContactSection({ selectedPackageId, selectionTimestamp }: Props)
   const [feedback, setFeedback] = useState("");
   const [ticket, setTicket] = useState<string | null>(null);
   const [highlightPackage, setHighlightPackage] = useState(false);
+  const [cooldownUntil, setCooldownUntil] = useState(0);
+  const [cooldownLeft, setCooldownLeft] = useState(0);
+
+  useEffect(() => {
+    if (cooldownUntil <= Date.now()) {
+      setCooldownLeft(0);
+      return;
+    }
+    const tick = () => {
+      const left = Math.max(0, Math.ceil((cooldownUntil - Date.now()) / 1000));
+      setCooldownLeft(left);
+    };
+    tick();
+    const id = window.setInterval(tick, 500);
+    return () => window.clearInterval(id);
+  }, [cooldownUntil]);
 
   const packageOptions = useMemo(
     () => [
@@ -126,11 +142,13 @@ export function ContactSection({ selectedPackageId, selectionTimestamp }: Props)
     e.preventDefault();
     setFeedback("");
     setTicket(null);
+    if (status === "loading" || Date.now() < cooldownUntil) return;
     if (!validate()) return;
 
     const accessKey = process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim();
     if (!accessKey) {
       setStatus("error");
+      setCooldownUntil(Date.now() + 15_000);
       setFeedback(
         "Layanan pengiriman formulir belum dikonfigurasi (NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY kosong). Silakan hubungi kami lewat WhatsApp Business sementara waktu."
       );
@@ -141,6 +159,7 @@ export function ContactSection({ selectedPackageId, selectionTimestamp }: Props)
     // Honeypot terisi = indikasi bot. Jangan kirim, jangan tampilkan sukses palsu.
     if (honeypot.trim()) {
       setStatus("error");
+      setCooldownUntil(Date.now() + 15_000);
       setFeedback("Pengiriman tidak dapat diproses. Silakan coba lagi atau hubungi WhatsApp Business.");
       console.error("[RFQ] Blocked submission: honeypot was filled.");
       return;
@@ -173,6 +192,7 @@ export function ContactSection({ selectedPackageId, selectionTimestamp }: Props)
 
       if (!res.ok || !data?.ok || !data.ticketId) {
         setStatus("error");
+      setCooldownUntil(Date.now() + 15_000);
         setFeedback(
           data?.message || "Formulir belum bisa divalidasi. Coba lagi atau hubungi WhatsApp Business."
         );
@@ -214,6 +234,7 @@ export function ContactSection({ selectedPackageId, selectionTimestamp }: Props)
           web3Result?.message ||
           "Pesan belum berhasil terkirim saat ini. Silakan coba lagi, atau langsung hubungi kami lewat WhatsApp Business.";
         setStatus("error");
+      setCooldownUntil(Date.now() + 15_000);
         setFeedback(errMsg);
         console.error("[RFQ] Web3Forms submit failed:", {
           status: web3Res.status,
@@ -231,9 +252,11 @@ export function ContactSection({ selectedPackageId, selectionTimestamp }: Props)
       setTicket(ticketId);
       setForm(INITIAL);
       setHoneypot("");
+      setCooldownUntil(Date.now() + 20_000);
     } catch (err) {
       console.error("[RFQ] Unexpected submit error:", err);
       setStatus("error");
+      setCooldownUntil(Date.now() + 15_000);
       setFeedback("Terjadi kendala jaringan. Silakan coba lagi atau hubungi WhatsApp Business.");
     }
   };
@@ -352,10 +375,10 @@ export function ContactSection({ selectedPackageId, selectionTimestamp }: Props)
               <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center">
                 <button
                   type="submit"
-                  disabled={status === "loading"}
+                  disabled={status === "loading" || cooldownLeft > 0}
                   className="inline-flex w-full items-center justify-center rounded-full bg-[#2563EB] px-7 py-3.5 text-[15px] font-semibold text-white shadow-[0_10px_24px_rgba(37,99,235,0.24)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1D4ED8] disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0 sm:w-auto"
                 >
-                  {status === "loading" ? "Mengirim..." : "Kirim Permintaan"}
+                  {status === "loading" ? "Mengirim..." : cooldownLeft > 0 ? `Tunggu ${cooldownLeft} detik` : "Kirim Permintaan"}
                 </button>
                 <a
                   href={waHref}
