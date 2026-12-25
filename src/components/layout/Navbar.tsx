@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import type { Dictionary, Locale, NavTheme } from "@/types";
@@ -178,13 +179,15 @@ export function Navbar({ dict, locale, onLocaleChange }: NavbarProps) {
           }}
           className="group flex items-center gap-3"
         >
-          <span
-            className={cn(
-              "inline-flex h-10 w-10 items-center justify-center rounded-full font-display text-[15px] font-semibold ring-1 transition-all duration-300",
-              isDark ? "bg-[#38BDF8]/12 text-[#7DD3FC] ring-white/15" : "bg-[#0A192F] text-[#F8FAFC] ring-[#0A192F]/10",
-            )}
-          >
-            BD
+          <span className="relative inline-flex h-10 w-10 flex-none items-center justify-center transition-transform duration-300 group-hover:scale-105">
+            <Image
+              src="/images/brand/bohlam-djaya-logo.png"
+              alt="Logo PT BOHLAM DJAYA"
+              fill
+              sizes="40px"
+              className="object-contain"
+              priority
+            />
           </span>
           <div className="leading-none">
             <p className={cn("font-display text-[17px] font-semibold tracking-[-0.01em] transition-colors duration-300", brandMain)}>

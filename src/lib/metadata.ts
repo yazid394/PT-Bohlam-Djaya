@@ -42,8 +42,6 @@ export function createMetadata({
       index: true,
       follow: true,
     },
-    icons: {
-      icon: "/favicon.ico",
-    },
+    // Favicon diambil otomatis dari src/app/icon.png (Next.js App Router file convention).
   };
 }

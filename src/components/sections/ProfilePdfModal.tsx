@@ -13,6 +13,7 @@ type Props = {
 };
 
 export function ProfilePdfModal({ dict, locale, open, onClose }: Props) {
+  void locale;
   const t = dict.pdf;
   const about = dict.about;
   const founder = dict.founder;
@@ -92,10 +93,11 @@ export function ProfilePdfModal({ dict, locale, open, onClose }: Props) {
             <div>
               <p className="font-mono text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0F766E]">{t.contactSection}</p>
               <div className="mt-4 space-y-2 text-[15px] leading-7 text-[#1E293B]">
-                <p>{siteConfig.contact.address}</p>
+                <p>{siteConfig.workMode}</p>
                 <p>{siteConfig.contact.email}</p>
                 <p>{siteConfig.contact.whatsappDisplay}</p>
-                <p>{locale === "id" ? siteConfig.contact.operatingHours : siteConfig.contact.operatingHoursEn}</p>
+                <p>{siteConfig.serviceHours}</p>
+                <p>{siteConfig.responseSla}</p>
               </div>
             </div>
           </div>

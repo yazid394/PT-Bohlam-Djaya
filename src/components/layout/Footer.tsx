@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { siteConfig } from "@/data/site";
 import type { Dictionary, Locale } from "@/types";
 import { LanguageSwitcher } from "./LanguageSwitcher";
@@ -17,8 +18,14 @@ export function Footer({ dict, locale, onLocaleChange }: FooterProps) {
         <div className="grid gap-12 border-b border-white/10 pb-12 lg:grid-cols-[1.1fr_0.7fr_0.7fr_0.8fr]">
           <div>
             <div className="flex items-center gap-3">
-              <span className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#38BDF8]/12 font-display text-[15px] font-semibold text-[#7DD3FC] ring-1 ring-white/10">
-                BD
+              <span className="relative inline-flex h-11 w-11 flex-none items-center justify-center">
+                <Image
+                  src="/images/brand/bohlam-djaya-logo.png"
+                  alt="Logo PT BOHLAM DJAYA"
+                  fill
+                  sizes="44px"
+                  className="object-contain"
+                />
               </span>
               <div>
                 <p className="font-display text-[24px] font-semibold text-[#F8FAFC]">{siteConfig.name}</p>
@@ -69,8 +76,10 @@ export function Footer({ dict, locale, onLocaleChange }: FooterProps) {
             </div>
             <div className="mt-8 space-y-3 text-[15px] text-[#CBD5E1]">
               <a href={`mailto:${siteConfig.contact.email}`} className="block transition-colors duration-300 hover:text-[#F8FAFC]">{siteConfig.contact.email}</a>
-              <a href={siteConfig.socials.linkedin} target="_blank" rel="noreferrer" className="block transition-colors duration-300 hover:text-[#F8FAFC]">LinkedIn</a>
-              <p>{siteConfig.contact.phone}</p>
+              <a href={siteConfig.socials.linkedin} target="_blank" rel="noopener noreferrer" className="block transition-colors duration-300 hover:text-[#F8FAFC]">LinkedIn</a>
+              <a href={`${siteConfig.contact.whatsappBaseUrl}?text=${encodeURIComponent(locale === "en" ? "Hello PT BOHLAM DJAYA, I would like to discuss a potential collaboration." : "Halo PT BOHLAM DJAYA, saya ingin berdiskusi mengenai potensi kerja sama.")}`} target="_blank" rel="noopener noreferrer" className="block transition-colors duration-300 hover:text-[#F8FAFC]">
+                WhatsApp: {siteConfig.contact.whatsappDisplay}
+              </a>
             </div>
           </div>
         </div>

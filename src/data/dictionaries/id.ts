@@ -152,19 +152,14 @@ export const id: Dictionary = {
     ],
     timelineTitle: "Perjalanan Kami",
     timeline: [
-      { year: "2018", title: "Awal berdiri", description: "PT BOHLAM DJAYA didirikan sebagai entitas korporasi dengan fokus pada kemitraan strategis. (Placeholder)" },
-      { year: "2020", title: "Penguatan tata kelola", description: "Membangun fondasi proses, kepatuhan, dan standar operasional yang rapi. (Placeholder)" },
-      { year: "2023", title: "Perluasan portofolio", description: "Memperluas layanan dan kolaborasi lintas sektor dengan mitra nasional. (Placeholder)" },
-      { year: "2026", title: "Akselerasi dampak", description: "Memperkuat posisi sebagai mitra strategis untuk pertumbuhan berkelanjutan. (Placeholder)" },
+      { year: "2018", title: "Awal berdiri", description: "PT BOHLAM DJAYA didirikan sebagai entitas korporasi dengan fokus pada kemitraan strategis." },
+      { year: "2020", title: "Penguatan tata kelola", description: "Membangun fondasi proses, kepatuhan, dan standar operasional yang rapi." },
+      { year: "2023", title: "Perluasan portofolio", description: "Memperluas layanan dan kolaborasi lintas sektor dengan mitra nasional." },
+      { year: "2026", title: "Akselerasi dampak", description: "Memperkuat posisi sebagai mitra strategis untuk pertumbuhan berkelanjutan." },
     ],
     legalTitle: "Legalitas & Informasi Perusahaan",
     legal: [
-      { label: "Nama badan", value: "PT Bohlam Djaya (Placeholder)" },
-      { label: "Status", value: "Perseroan Terbatas (PT) — Placeholder" },
-      { label: "NIB", value: "0000 0000 0000 0000 (Placeholder — ganti dengan NIB resmi)" },
-      { label: "NPWP", value: "00.000.000.0-000.000 (Placeholder)" },
-      { label: "Domisili", value: "Jakarta Selatan, DKI Jakarta (Placeholder)" },
-      { label: "Sertifikasi", value: "ISO / SNI / TKDN — dalam proses pembaruan (Placeholder)" },
+      { label: "Nama badan", value: "PT Bohlam Djaya" },
     ],
     metrics: [
       { value: 8, suffix: "+", label: "Tahun perjalanan" },
@@ -201,7 +196,7 @@ export const id: Dictionary = {
     eyebrow: "Founder Spotlight",
     title: "Kepemimpinan yang hangat, visi yang tegas.",
     name: "Nama Pendiri",
-    role: "Pendiri & Direktur Utama (Placeholder)",
+    role: "Pendiri & Direktur Utama",
     bio: [
       "Nama Pendiri adalah sosok di balik PT BOHLAM DJAYA yang membawa pendekatan kepemimpinan tenang, terukur, dan berorientasi hubungan jangka panjang. (Placeholder — ganti dengan biografi asli.)",
       "Dengan latar belakang di bidang strategi dan pengembangan bisnis, beliau percaya bahwa kepercayaan dibangun dari konsistensi, komunikasi yang jujur, dan kerja yang rapi. (Placeholder.)",
@@ -211,9 +206,9 @@ export const id: Dictionary = {
     quoteLabel: "Pesan Pendiri",
     credentialsTitle: "Rekam Jejak & Kredibilitas",
     credentials: [
-      "Pengalaman kepemimpinan lintas sektor (placeholder)",
-      "Jaringan mitra korporasi & institusi (placeholder)",
-      "Fokus pada tata kelola dan pertumbuhan berkelanjutan (placeholder)",
+      "Pengalaman kepemimpinan lintas sektor",
+      "Jaringan mitra korporasi & institusi",
+      "Fokus pada tata kelola dan pertumbuhan berkelanjutan",
     ],
     linkLabel: "Lihat profil LinkedIn",
     signatureLabel: "Tanda tangan pendiri",
@@ -230,15 +225,15 @@ export const id: Dictionary = {
     solutionLabel: "Pendekatan",
     resultLabel: "Hasil",
     items: [
-      { slug: "transformasi-tata-kelola", client: "Perusahaan Manufaktur (Placeholder)", industry: "Manufaktur", title: "Transformasi Tata Kelola Operasional", summary: "Merapikan proses kerja dan struktur pelaporan untuk mendukung pertumbuhan yang lebih terkendali.", challenge: "Proses operasional tumbuh cepat namun belum memiliki struktur pelaporan yang konsisten.", solution: "Menyusun kerangka tata kelola, alur persetujuan, dan ritme evaluasi berkala bersama tim manajemen.", result: "Proses lebih rapi, pengambilan keputusan lebih cepat, dan visibilitas kinerja meningkat. (Placeholder)", image: "/images/projects/project-1.svg", imageAlt: "Visual proyek transformasi tata kelola" },
-      { slug: "kemitraan-strategis-regional", client: "Mitra Distribusi (Placeholder)", industry: "Layanan & Distribusi", title: "Kemitraan Strategis Regional", summary: "Membangun struktur kerja sama yang jelas untuk perluasan layanan ke wilayah baru.", challenge: "Perusahaan membutuhkan model kemitraan yang aman dan saling menguntungkan untuk ekspansi.", solution: "Memfasilitasi pemetaan mitra, penyusunan skema kolaborasi, dan kesepakatan operasional.", result: "Kemitraan baru terbentuk dengan ruang lingkup kerja yang jelas dan terukur. (Placeholder)", image: "/images/projects/project-2.svg", imageAlt: "Visual proyek kemitraan strategis" },
-      { slug: "peta-jalan-pertumbuhan", client: "Perusahaan Jasa (Placeholder)", industry: "Jasa Profesional", title: "Peta Jalan Pertumbuhan Bisnis", summary: "Menyelaraskan prioritas bisnis dan inisiatif pertumbuhan dalam rencana kerja 12 bulan.", challenge: "Tim memiliki banyak peluang namun kesulitan menentukan prioritas yang paling berdampak.", solution: "Sesi strategi terstruktur untuk memetakan prioritas, KPI, dan inisiatif eksekusi.", result: "Arah pertumbuhan lebih fokus dengan rencana kerja yang disepakati bersama. (Placeholder)", image: "/images/projects/project-3.svg", imageAlt: "Visual proyek peta jalan pertumbuhan" },
+      { slug: "transformasi-tata-kelola", client: "Perusahaan Manufaktur", industry: "Manufaktur", title: "Transformasi Tata Kelola Operasional", summary: "Merapikan proses kerja dan struktur pelaporan untuk mendukung pertumbuhan yang lebih terkendali.", challenge: "Proses operasional tumbuh cepat namun belum memiliki struktur pelaporan yang konsisten.", solution: "Menyusun kerangka tata kelola, alur persetujuan, dan ritme evaluasi berkala bersama tim manajemen.", result: "Proses lebih rapi, pengambilan keputusan lebih cepat, dan visibilitas kinerja meningkat.", image: "/images/projects/project-1.svg", imageAlt: "Visual proyek transformasi tata kelola" },
+      { slug: "kemitraan-strategis-regional", client: "Mitra Distribusi", industry: "Layanan & Distribusi", title: "Kemitraan Strategis Regional", summary: "Membangun struktur kerja sama yang jelas untuk perluasan layanan ke wilayah baru.", challenge: "Perusahaan membutuhkan model kemitraan yang aman dan saling menguntungkan untuk ekspansi.", solution: "Memfasilitasi pemetaan mitra, penyusunan skema kolaborasi, dan kesepakatan operasional.", result: "Kemitraan baru terbentuk dengan ruang lingkup kerja yang jelas dan terukur.", image: "/images/projects/project-2.svg", imageAlt: "Visual proyek kemitraan strategis" },
+      { slug: "peta-jalan-pertumbuhan", client: "Perusahaan Jasa", industry: "Jasa Profesional", title: "Peta Jalan Pertumbuhan Bisnis", summary: "Menyelaraskan prioritas bisnis dan inisiatif pertumbuhan dalam rencana kerja 12 bulan.", challenge: "Tim memiliki banyak peluang namun kesulitan menentukan prioritas yang paling berdampak.", solution: "Sesi strategi terstruktur untuk memetakan prioritas, KPI, dan inisiatif eksekusi.", result: "Arah pertumbuhan lebih fokus dengan rencana kerja yang disepakati bersama.", image: "/images/projects/project-3.svg", imageAlt: "Visual proyek peta jalan pertumbuhan" },
     ],
   },
   trust: {
     eyebrow: "Kepercayaan",
     title: "Dibangun dari hubungan yang dijaga.",
-    partnersLabel: "Mitra & Klien (Placeholder)",
+    partnersLabel: "Mitra Bisnis",
     partners: [
       { name: "Mitra Aruna", short: "MA" },
       { name: "Nusantara Group", short: "NG" },
@@ -247,8 +242,8 @@ export const id: Dictionary = {
       { name: "Cakra Mitra", short: "CM" },
     ],
     testimonials: [
-      { quote: "Pendekatan PT BOHLAM DJAYA terasa tenang namun tajam. Mereka membantu kami melihat prioritas dengan lebih jelas.", name: "Nama Klien", role: "Direktur Operasional", company: "Perusahaan Mitra (Placeholder)" },
-      { quote: "Komunikasinya rapi dan profesional. Kami merasa didampingi, bukan sekadar diberi rekomendasi.", name: "Nama Klien", role: "Head of Business Development", company: "Perusahaan Mitra (Placeholder)" },
+      { quote: "Pendekatan PT BOHLAM DJAYA terasa tenang namun tajam. Mereka membantu kami melihat prioritas dengan lebih jelas.", name: "Nama Klien", role: "Direktur Operasional", company: "Perusahaan Mitra" },
+      { quote: "Komunikasinya rapi dan profesional. Kami merasa didampingi, bukan sekadar diberi rekomendasi.", name: "Nama Klien", role: "Head of Business Development", company: "Perusahaan Mitra" },
     ],
   },
   estimator: {
@@ -335,7 +330,7 @@ export const id: Dictionary = {
     terms: "Syarat & Ketentuan",
     sitemapTitle: "Peta Situs",
     legalTitle: "Legalitas",
-    legalBadges: ["PT Resmi", "NIB Terdaftar", "ISO/SNI (Proses)"],
+    legalBadges: ["Studio Independen", "Remote-First", "Fokus Website & Maintenance"],
     languageLabel: "Bahasa",
     sitemap: [
       { label: "Beranda", href: "#home" },

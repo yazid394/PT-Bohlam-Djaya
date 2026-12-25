@@ -1,24 +1,22 @@
-﻿import { Fraunces, IBM_Plex_Mono, Plus_Jakarta_Sans } from "next/font/google";
+﻿import { Bricolage_Grotesque, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 
-export const fontDisplay = Fraunces({
+export const fontDisplay = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: "variable",
-  style: ["normal", "italic"],
-  variable: "--font-fraunces",
+  weight: ["600", "700", "800"],
+  variable: "--font-display",
   display: "swap",
-  axes: ["opsz", "SOFT"],
 });
 
-export const fontBody = Plus_Jakarta_Sans({
+export const fontSans = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
-  variable: "--font-plus-jakarta",
+  variable: "--font-sans",
   display: "swap",
 });
 
-export const fontMono = IBM_Plex_Mono({
+export const fontMono = JetBrains_Mono({
   subsets: ["latin"],
   weight: ["500", "600"],
-  variable: "--font-ibm-plex-mono",
+  variable: "--font-mono",
   display: "swap",
 });

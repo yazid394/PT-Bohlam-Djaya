@@ -15,7 +15,7 @@ type Props = {
 export function FaqSection({ dict, onOpenPdf }: Props) {
   const t = dict.faq;
   const [open, setOpen] = useState<number>(0);
-  const waHref = `https://wa.me/${siteConfig.contact.whatsappNumber}?text=${encodeURIComponent(dict.contact.whatsappMessage)}`;
+  const waHref = `${siteConfig.contact.whatsappBaseUrl}?text=${encodeURIComponent(dict.contact.whatsappMessage)}`;
 
   return (
     <section id="faq" data-nav-theme="light" className="bg-[#F4F8FB] px-6 py-24 text-[#0F172A] sm:px-8 sm:py-32">
@@ -71,7 +71,7 @@ export function FaqSection({ dict, onOpenPdf }: Props) {
               <p className="font-mono text-[13px] font-semibold uppercase tracking-[0.08em] text-[#0F766E]">{t.stillTitle}</p>
               <h3 className="mt-4 font-display text-[30px] font-semibold leading-[1.2] text-[#0F172A]">{t.stillDescription}</h3>
               <div className="mt-8 space-y-4">
-                <a href={waHref} target="_blank" rel="noreferrer" className="flex items-center justify-between gap-4 rounded-[1.25rem] bg-[#F4F8FB] px-5 py-4 ring-1 ring-[#0F172A]/[0.06] transition-all duration-300 hover:bg-[#0EA5A4]/8 hover:ring-[#0EA5A4]/20">
+                <a href={waHref} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between gap-4 rounded-[1.25rem] bg-[#F4F8FB] px-5 py-4 ring-1 ring-[#0F172A]/[0.06] transition-all duration-300 hover:bg-[#0EA5A4]/8 hover:ring-[#0EA5A4]/20">
                   <span>
                     <span className="block text-[15px] font-semibold text-[#0F172A]">{t.whatsappLabel}</span>
                     <span className="mt-1 block text-[14px] text-[#475569]">{siteConfig.contact.whatsappDisplay}</span>

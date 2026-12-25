@@ -152,19 +152,14 @@ export const en: Dictionary = {
     ],
     timelineTitle: "Our Journey",
     timeline: [
-      { year: "2018", title: "Founded", description: "PT BOHLAM DJAYA was established as a corporate entity focused on strategic partnerships. (Placeholder)" },
-      { year: "2020", title: "Governance foundations", description: "Built solid foundations for processes, compliance, and operational standards. (Placeholder)" },
-      { year: "2023", title: "Portfolio expansion", description: "Expanded services and cross-sector collaborations with national partners. (Placeholder)" },
-      { year: "2026", title: "Accelerating impact", description: "Strengthened our position as a strategic partner for sustainable growth. (Placeholder)" },
+      { year: "2018", title: "Founded", description: "PT BOHLAM DJAYA was established as a corporate entity focused on strategic partnerships." },
+      { year: "2020", title: "Governance foundations", description: "Built solid foundations for processes, compliance, and operational standards." },
+      { year: "2023", title: "Portfolio expansion", description: "Expanded services and cross-sector collaborations with national partners." },
+      { year: "2026", title: "Accelerating impact", description: "Strengthened our position as a strategic partner for sustainable growth." },
     ],
     legalTitle: "Legal & Company Information",
     legal: [
-      { label: "Legal name", value: "PT Bohlam Djaya (Placeholder)" },
-      { label: "Status", value: "Limited Liability Company (PT) — Placeholder" },
-      { label: "NIB", value: "0000 0000 0000 0000 (Placeholder — replace with official NIB)" },
-      { label: "Tax ID (NPWP)", value: "00.000.000.0-000.000 (Placeholder)" },
-      { label: "Domicile", value: "South Jakarta, DKI Jakarta (Placeholder)" },
-      { label: "Certifications", value: "ISO / SNI / TKDN — update in progress (Placeholder)" },
+      { label: "Legal name", value: "PT Bohlam Djaya" },
     ],
     metrics: [
       { value: 8, suffix: "+", label: "Years of journey" },
@@ -201,7 +196,7 @@ export const en: Dictionary = {
     eyebrow: "Founder Spotlight",
     title: "Warm leadership, firm vision.",
     name: "Founder Name",
-    role: "Founder & Chief Executive Officer (Placeholder)",
+    role: "Founder & Chief Executive Officer",
     bio: [
       "Founder Name is the person behind PT BOHLAM DJAYA, bringing a calm, measured, and long-term relationship-oriented leadership approach. (Placeholder — replace with the real biography.)",
       "With a background in strategy and business development, he believes trust is built through consistency, honest communication, and thoughtful work. (Placeholder.)",
@@ -211,9 +206,9 @@ export const en: Dictionary = {
     quoteLabel: "A Note from the Founder",
     credentialsTitle: "Track Record & Credibility",
     credentials: [
-      "Cross-sector leadership experience (placeholder)",
-      "Corporate & institutional partner network (placeholder)",
-      "Focus on governance and sustainable growth (placeholder)",
+      "Cross-sector leadership experience",
+      "Corporate & institutional partner network",
+      "Focus on governance and sustainable growth",
     ],
     linkLabel: "View LinkedIn profile",
     signatureLabel: "Founder's signature",
@@ -230,15 +225,15 @@ export const en: Dictionary = {
     solutionLabel: "Approach",
     resultLabel: "Outcome",
     items: [
-      { slug: "governance-transformation", client: "Manufacturing Company (Placeholder)", industry: "Manufacturing", title: "Operational Governance Transformation", summary: "Refined workflows and reporting structures to support more controlled growth.", challenge: "Operations grew quickly but lacked a consistent reporting structure.", solution: "Designed a governance framework, approval flows, and a regular review cadence with the management team.", result: "Cleaner processes, faster decisions, and improved performance visibility. (Placeholder)", image: "/images/projects/project-1.svg", imageAlt: "Visual for governance transformation project" },
-      { slug: "regional-strategic-partnership", client: "Distribution Partner (Placeholder)", industry: "Services & Distribution", title: "Regional Strategic Partnership", summary: "Built a clear collaboration structure for expansion into new regions.", challenge: "The company needed a safe and mutually beneficial partnership model for expansion.", solution: "Facilitated partner mapping, collaboration scheme design, and operational agreements.", result: "A new partnership formed with a clear and measurable scope of work. (Placeholder)", image: "/images/projects/project-2.svg", imageAlt: "Visual for strategic partnership project" },
-      { slug: "business-growth-roadmap", client: "Professional Services Firm (Placeholder)", industry: "Professional Services", title: "Business Growth Roadmap", summary: "Aligned business priorities and growth initiatives into a 12-month action plan.", challenge: "The team had many opportunities but struggled to decide which would create the most impact.", solution: "Ran structured strategy sessions to map priorities, KPIs, and execution initiatives.", result: "A more focused growth direction with an agreed action plan. (Placeholder)", image: "/images/projects/project-3.svg", imageAlt: "Visual for growth roadmap project" },
+      { slug: "governance-transformation", client: "Manufacturing Company", industry: "Manufacturing", title: "Operational Governance Transformation", summary: "Refined workflows and reporting structures to support more controlled growth.", challenge: "Operations grew quickly but lacked a consistent reporting structure.", solution: "Designed a governance framework, approval flows, and a regular review cadence with the management team.", result: "Cleaner processes, faster decisions, and improved performance visibility.", image: "/images/projects/project-1.svg", imageAlt: "Visual for governance transformation project" },
+      { slug: "regional-strategic-partnership", client: "Distribution Partner", industry: "Services & Distribution", title: "Regional Strategic Partnership", summary: "Built a clear collaboration structure for expansion into new regions.", challenge: "The company needed a safe and mutually beneficial partnership model for expansion.", solution: "Facilitated partner mapping, collaboration scheme design, and operational agreements.", result: "A new partnership formed with a clear and measurable scope of work.", image: "/images/projects/project-2.svg", imageAlt: "Visual for strategic partnership project" },
+      { slug: "business-growth-roadmap", client: "Professional Services Firm", industry: "Professional Services", title: "Business Growth Roadmap", summary: "Aligned business priorities and growth initiatives into a 12-month action plan.", challenge: "The team had many opportunities but struggled to decide which would create the most impact.", solution: "Ran structured strategy sessions to map priorities, KPIs, and execution initiatives.", result: "A more focused growth direction with an agreed action plan.", image: "/images/projects/project-3.svg", imageAlt: "Visual for growth roadmap project" },
     ],
   },
   trust: {
     eyebrow: "Trust",
     title: "Built on relationships we nurture.",
-    partnersLabel: "Partners & Clients (Placeholder)",
+    partnersLabel: "Business Partners",
     partners: [
       { name: "Aruna Partner", short: "AP" },
       { name: "Nusantara Group", short: "NG" },
@@ -247,8 +242,8 @@ export const en: Dictionary = {
       { name: "Cakra Mitra", short: "CM" },
     ],
     testimonials: [
-      { quote: "PT BOHLAM DJAYA's approach feels calm yet sharp. They helped us see our priorities with greater clarity.", name: "Client Name", role: "Operations Director", company: "Partner Company (Placeholder)" },
-      { quote: "Their communication is structured and professional. We felt supported, not just given recommendations.", name: "Client Name", role: "Head of Business Development", company: "Partner Company (Placeholder)" },
+      { quote: "PT BOHLAM DJAYA's approach feels calm yet sharp. They helped us see our priorities with greater clarity.", name: "Client Name", role: "Operations Director", company: "Partner Company" },
+      { quote: "Their communication is structured and professional. We felt supported, not just given recommendations.", name: "Client Name", role: "Head of Business Development", company: "Partner Company" },
     ],
   },
   estimator: {
@@ -335,7 +330,7 @@ export const en: Dictionary = {
     terms: "Terms & Conditions",
     sitemapTitle: "Sitemap",
     legalTitle: "Legal",
-    legalBadges: ["Registered PT", "NIB Registered", "ISO/SNI (In progress)"],
+    legalBadges: ["Independent Studio", "Remote-First", "Website & Maintenance Focus"],
     languageLabel: "Language",
     sitemap: [
       { label: "Home", href: "#home" },

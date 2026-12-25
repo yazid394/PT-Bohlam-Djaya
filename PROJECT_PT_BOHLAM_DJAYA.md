@@ -29,6 +29,27 @@ npm run start    # jalankan production server
 
 > Catatan: di environment ini, jalankan perintah dari folder proyek `C:\Projekan\PT Bohlam Djaya`.
 
+### Konfigurasi Email RFQ (Web3Forms)
+
+Formulir RFQ menggunakan alur **dua tahap**:
+1. **`POST /api/rfq`** (server/internal) — memvalidasi input, memproses honeypot anti-spam, dan menerbitkan nomor tiket referensi (`BDJ-YYYY-XXXX`).
+2. **Web3Forms** (`https://api.web3forms.com/submit`, dari sisi client) — mengirim detail RFQ ke email tujuan setelah validasi sukses.
+
+Tujuan email tetap: **`suksesduniaakhiratbe3@gmail.com`** (ditentukan oleh access key Web3Forms yang dikonfigurasi).
+
+Siapkan access key Web3Forms:
+1. Buka [https://web3forms.com/](https://web3forms.com/) dan buat access key untuk email `suksesduniaakhiratbe3@gmail.com`.
+2. Buat file `.env.local` di root proyek (file ini sudah di-ignore oleh Git) berdasarkan `.env.example`:
+
+```env
+NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY=isi_access_key_web3forms_di_sini
+```
+
+Catatan:
+- Jangan pernah commit `.env.local` / access key asli ke Git.
+- Jika `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` belum diisi, formulir akan menampilkan pesan error yang jelas dan ramah (tanpa mengirim data).
+- Endpoint `/api/rfq` **tidak lagi** bergantung pada kredensial Gmail/Nodemailer; endpoint ini fokus pada validasi + penerbitan tiket.
+
 ---
 
 ## 3) Struktur Folder (Final)
@@ -41,7 +62,7 @@ postcss.config.mjs
 tsconfig.json
 public/
   images/
-    brand/          (placeholder / og-image)
+    brand/          (logo: bohlam-djaya-logo.png, og-image.svg)
     founder/        (taruh foto pendiri asli di sini)
     projects/       (placeholder visual studi kasus)
 src/
@@ -49,6 +70,7 @@ src/
     layout.tsx
     page.tsx
     globals.css
+    icon.png
     not-found.tsx
     sitemap.ts
     robots.ts
@@ -223,29 +245,32 @@ Implementasi: `src/components/layout/Navbar.tsx` + `LanguageSwitcher.tsx` + `Meg
 8. **Case Studies + Slide-over Sheet:** baris editorial dipisah hairline; klik membuka sheet melengkung berisi tantangan/solusi/hasil.
 9. **Scope & Timeline Estimator:** pilih layanan, stepper `- [n] +` jumlah unit/proyek, mode Proyek Tunggal / Kemitraan Tahunan. Hitung durasi real-time. Tombol **"Terapkan ke Formulir RFQ"** mengisi form & smooth-scroll ke kontak.
 10. **FAQ Accordion + Quick Contact:** buka/tutup halus, strip WhatsApp / Email / Pratinjau Profil PDF.
-11. **RFQ Form + API:** validasi client & server, kirim ke `/api/rfq`, menampilkan nomor tiket `BDJ-YYYY-XXXX`.
+11. **RFQ Form + API (Web3Forms):** validasi client & server via `/api/rfq` (terbitkan tiket `BDJ-YYYY-XXXX`), lalu kirim detail ke Web3Forms; tampilkan status sukses/error + nomor tiket.
 12. **Profile PDF Modal:** ringkasan company + founder, siap `window.print()` (print CSS menampilkan area `#print-profile`).
 
 ---
 
-## 9) API RFQ
+## 9) API RFQ & Pengiriman Web3Forms
 
-**Endpoint:** `POST /api/rfq` (`src/app/api/rfq/route.ts`)
+**Endpoint internal:** `POST /api/rfq` (`src/app/api/rfq/route.ts`, `runtime: nodejs`)
 
-### Validasi
+Endpoint ini **tidak mengirim email**. Tugasnya: validasi input + proteksi honeypot + menerbitkan nomor tiket referensi. Pengiriman email dilakukan dari client ke Web3Forms.
+
+### Validasi (server-side)
 - Wajib: `name`, `company`, `email` (format valid), `service`, `message` (min 10 karakter).
 - Opsional: `timeline`, `locale`, `unitCount`, `mode`, `source`.
+- Anti-spam: field honeypot `website` (disembunyikan di form). Jika terisi, server mengembalikan respons sukses (tanpa memproses lebih lanjut) agar bot tidak mendapat sinyal.
 
-### Respons sukses
+### Respons sukses `/api/rfq`
 ```json
 {
   "ok": true,
-  "ticket": "BDJ-2026-1234",
-  "message": "Terima kasih. Permintaan Anda telah diterima..."
+  "ticketId": "BDJ-2026-1234",
+  "message": "Terima kasih. Permintaan Anda telah divalidasi..."
 }
 ```
 
-### Respons gagal
+### Respons gagal `/api/rfq`
 ```json
 {
   "ok": false,
@@ -254,9 +279,24 @@ Implementasi: `src/components/layout/Navbar.tsx` + `LanguageSwitcher.tsx` + `Meg
 }
 ```
 
+### Pengiriman Email (Web3Forms, client-side)
+Setelah `/api/rfq` mengembalikan `ok: true` + `ticketId`, komponen `ContactRFQ` mengirim `POST` JSON ke `https://api.web3forms.com/submit` dengan field:
+- `access_key` (dari `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY`)
+- `subject`: `[RFQ {ticketId}] {Nama} - {Perusahaan|Klien Baru} ({Layanan})`
+- `from_name`: `Website PT BOHLAM DJAYA`
+- `replyto`: email kerja pengirim
+- `name`, `email`, `message` (ringkasan RFQ lengkap)
+- Field detail tambahan: `ticket_id`, `company`, `service`, `timeline`, `locale`, `source`, `unit_count` (opsional), `mode` (opsional)
+
+Perilaku UI:
+- Jika access key belum diisi: tampilkan error ramah yang mengarahkan user ke WhatsApp/email.
+- Jika Web3Forms sukses (`success: true`): tampilkan sukses + nomor tiket `BDJ-YYYY-XXXX` dan reset form.
+- Jika Web3Forms gagal: tampilkan pesan error informatif (user bisa coba lagi / hubungi WhatsApp).
+
 ### Catatan produksi
-- Saat ini payload di-log ke console (`console.info`) sebagai placeholder.
-- Untuk produksi: sambungkan ke email/CRM/database, tambahkan anti-spam (rate limit/honeypot/captcha), dan notifikasi internal.
+- Pastikan access key Web3Forms aktif dan terhubung ke inbox `suksesduniaakhiratbe3@gmail.com`.
+- Jangan hardcode access key di source code; gunakan `.env.local` / environment variable deployment.
+- Untuk hardening tambahan: tambahkan rate limit/captcha (mis. Turnstile/reCAPTCHA) dan logging/CRM sesuai kebutuhan.
 
 ---
 
@@ -280,14 +320,18 @@ Implementasi: `src/components/layout/Navbar.tsx` + `LanguageSwitcher.tsx` + `Meg
 
 ## 12) Checklist Penggantian Data Asli (sebelum go-live)
 
-- [ ] Ganti `siteConfig.url`, email, nomor WhatsApp, alamat, jam operasional, dan link LinkedIn di `src/data/site.ts`.
+- [x] Sinkronisasi kontak utama di `src/data/site.ts`: email `suksesduniaakhiratbe3@gmail.com`, WhatsApp Business `+62 895-1735-4572` (`wa.me/6289517354572`), nomor telepon tampilan disamakan.
+- [x] Form RFQ terhubung ke Web3Forms (validasi + honeypot + nomor tiket `BDJ-YYYY-XXXX` via `/api/rfq`, lalu kirim email via Web3Forms).
+- [ ] Isi `.env.local` dengan `NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY` yang valid (access key Web3Forms untuk inbox `suksesduniaakhiratbe3@gmail.com`) agar pengiriman email aktif.
+- [ ] Ganti `siteConfig.url`, alamat, jam operasional, dan link LinkedIn di `src/data/site.ts`.
 - [ ] Ganti embed map kantor asli (`mapEmbedUrl`).
 - [ ] Ganti nama pendiri, jabatan, bio, kredensial, dan foto asli (`public/images/founder/`).
 - [ ] Ganti studi kasus dengan portofolio nyata (judul, tantangan, solusi, hasil, gambar).
 - [ ] Ganti data legal (NIB, NPWP, sertifikasi) di dictionary.
 - [ ] Ganti logo mitra/testimoni dengan yang terverifikasi.
-- [ ] Hubungkan `/api/rfq` ke email/CRM/DB + anti-spam.
-- [ ] Ganti OG image dan favicon brand asli.
+- [x] Logo brand asli terpasang: `public/images/brand/bohlam-djaya-logo.png` (dipakai di Navbar & Footer).
+- [x] Favicon brand asli terpasang: `src/app/icon.png` (konvensi file App Router, otomatis di metadata).
+- [ ] Ganti OG image brand final di `public/images/brand/og-image.svg` bila diperlukan.
 - [ ] Verifikasi copy final ID/EN.
 - [ ] Jalankan `npm run typecheck` dan `npm run build` sebelum deploy.
 
@@ -298,5 +342,6 @@ Implementasi: `src/components/layout/Navbar.tsx` + `LanguageSwitcher.tsx` + `Meg
 - Proyek menggunakan Next.js App Router dan komponen client untuk interaktivitas (navbar observer, tabs, estimator, accordion, modal).
 - Tailwind v4 memakai token `@theme` di `globals.css` (tanpa `tailwind.config` klasik).
 - Tidak ada dependensi UI berat; animasi memakai CSS + SVG + IntersectionObserver.
-- Hindari gambar/ikon/ilustrasi lampu/bohlam (sesuai identitas brand). 
+- Hindari gambar/ikon/ilustrasi lampu/bohlam (sesuai identitas brand).
+- Aset brand: `public/images/brand/bohlam-djaya-logo.png` (logo circular navbar/footer) dan `src/app/icon.png` (favicon otomatis Next.js). 
 

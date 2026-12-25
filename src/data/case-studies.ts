@@ -12,17 +12,17 @@ export const caseStudyAssets: Array<Pick<CaseStudy, "slug" | "image" | "imageAlt
   {
     slug: "transformasi-tata-kelola",
     image: "/images/projects/project-1.svg",
-    imageAlt: "Project visual placeholder 1",
+    imageAlt: "Visual proyek 1",
   },
   {
     slug: "kemitraan-strategis-regional",
     image: "/images/projects/project-2.svg",
-    imageAlt: "Project visual placeholder 2",
+    imageAlt: "Visual proyek 2",
   },
   {
     slug: "peta-jalan-pertumbuhan",
     image: "/images/projects/project-3.svg",
-    imageAlt: "Project visual placeholder 3",
+    imageAlt: "Visual proyek 3",
   },
 ];
 
