@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { SERVICE_PACKAGES } from "@/data/packages";
+import { getDb } from "@/lib/mongodb";
 
 export const runtime = "nodejs";
 
@@ -251,6 +252,38 @@ export async function POST(request: Request) {
   }
 
   const ticketId = makeTicketId();
+
+  // Simpan RFQ ke koleksi orders MongoDB agar langsung muncul di dashboard admin.
+  if (process.env.MONGODB_URI) {
+    try {
+      const matchedPkg = SERVICE_PACKAGES.find(
+        (pkg) =>
+          pkg.id === service ||
+          pkg.name === service ||
+          `${pkg.name} (${pkg.price})` === service
+      );
+      const numericAmount = matchedPkg
+        ? Number(matchedPkg.price.replace(/[^\d]/g, "")) || 0
+        : 0;
+      const db = await getDb();
+      await db.collection("orders").insertOne({
+        id: `ord-${Date.now()}`,
+        orderNumber: ticketId,
+        customerName: name,
+        company: brand || "-",
+        phone: "",
+        email,
+        packageId: matchedPkg?.id ?? "custom",
+        packageName: matchedPkg?.name ?? service,
+        amount: numericAmount,
+        paymentStatus: "Belum Bayar",
+        notes: message,
+        createdAt: new Date().toISOString().slice(0, 10),
+      });
+    } catch (error) {
+      console.error("[RFQ] MongoDB insert failed", error);
+    }
+  }
 
   console.info("[RFQ] validated", { ticketId, hasBrand: Boolean(brand), locale });
 

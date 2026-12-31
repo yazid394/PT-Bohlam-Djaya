@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 
 const STEPS = [
@@ -178,51 +177,13 @@ function DaylightStudioFallback() {
 
       {/* subtle caption */}
       <div className="absolute right-4 top-4 hidden rounded-full bg-white/80 px-3 py-1.5 font-mono text-[10px] font-semibold tracking-[0.06em] text-[#64748B] ring-1 ring-[#0F172A]/10 backdrop-blur lg:inline-flex">
-        Daylight studio snapshot
+        Ilustrasi studio kerja
       </div>
     </div>
   );
 }
 
 export function WorkflowBento() {
-  const mediaRef = useRef<HTMLDivElement | null>(null);
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-  const [inView, setInView] = useState(false);
-  const [videoReady, setVideoReady] = useState(false);
-  const [videoFailed, setVideoFailed] = useState(false);
-
-  useEffect(() => {
-    const el = mediaRef.current;
-    if (!el) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.some((e) => e.isIntersecting);
-        setInView(visible);
-      },
-      { threshold: 0.25 }
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-
-  useEffect(() => {
-    const video = videoRef.current;
-    if (!video) return;
-    if (inView && !videoFailed) {
-      // set sources only when in view
-      if (!video.dataset.loaded) {
-        video.dataset.loaded = "true";
-        // sources are in DOM; calling load() picks them up
-        video.load();
-      }
-      void video.play().catch(() => {
-        // autoplay might be blocked or file missing; fallback remains visible
-      });
-    } else {
-      video.pause();
-    }
-  }, [inView, videoFailed]);
-
   return (
     <section id="cara-kerja" className="bg-[#FAF9F5] px-5 py-20 sm:px-8 sm:py-28">
       <div className="mx-auto max-w-7xl">
@@ -290,32 +251,8 @@ export function WorkflowBento() {
             variants={item}
             className="relative min-h-[360px] overflow-hidden rounded-3xl border-2 border-[#0F172A] bg-[#FAF9F5] sm:min-h-[340px] md:col-span-2 lg:col-span-2"
           >
-            <div ref={mediaRef} className="absolute inset-0">
+            <div className="absolute inset-0">
               <DaylightStudioFallback />
-              <video
-                ref={videoRef}
-                className={[
-                  "absolute inset-0 h-full w-full object-cover transition-opacity duration-500",
-                  videoReady && !videoFailed ? "opacity-100" : "opacity-0",
-                ].join(" ")}
-                autoPlay
-                loop
-                muted
-                playsInline
-                preload="none"
-                poster=""
-                onCanPlay={() => setVideoReady(true)}
-                onLoadedData={() => setVideoReady(true)}
-                onError={() => {
-                  setVideoFailed(true);
-                  setVideoReady(false);
-                }}
-              >
-                {/* Sources only meaningful when files exist; fallback stays visible otherwise */}
-                <source src="/videos/studio-loop.webm" type="video/webm" />
-                <source src="/videos/studio-loop.mp4" type="video/mp4" />
-              </video>
-              {/* soft overlay for legibility */}
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#FAF9F5]/35 via-transparent to-[#FAF9F5]/10" />
             </div>
 

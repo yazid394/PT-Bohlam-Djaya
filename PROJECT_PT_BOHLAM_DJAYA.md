@@ -29,6 +29,12 @@ npm run start    # jalankan production server
 
 > Catatan: di environment ini, jalankan perintah dari folder proyek `C:\Projekan\PT Bohlam Djaya`.
 
+### Mode demo admin sementara
+
+- Buka `/admin` dan masuk dengan `admin` atau `ops`; kata sandi untuk keduanya adalah `bohlam2026`.
+- Dashboard memakai data contoh dari `src/data/admin-seed.ts`. Perubahan hanya berlaku selama sesi browser dan tidak disimpan ke MongoDB.
+- Login demo bukan kontrol keamanan untuk produksi. Jangan gunakan data asli/sensitif dan jangan mengandalkan URL admin yang tersembunyi sebagai perlindungan. Hubungkan autentikasi dan penyimpanan produksi sebelum mengaktifkan data nyata.
+
 ### Konfigurasi Email RFQ (Web3Forms)
 
 Formulir RFQ menggunakan alur **dua tahap**:
