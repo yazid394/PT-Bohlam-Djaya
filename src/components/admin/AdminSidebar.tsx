@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 import {
   Briefcase,
+  Calculator,
   Calendar,
   ExternalLink,
   FileText,
@@ -97,6 +98,7 @@ export function AdminSidebar({
       heading: "KATALOG & KONTEN",
       items: [
         { id: "paket", label: "Paket Layanan", icon: Package },
+        { id: "estimator", label: "Kalkulator Estimasi", icon: Calculator },
         { id: "template", label: "Template", icon: Layers },
         {
           label: "Web Siap Pakai",

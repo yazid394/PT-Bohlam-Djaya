@@ -3,6 +3,7 @@ export type AdminSectionId =
   | "pesanan"
   | "kanban"
   | "paket"
+  | "estimator"
   | "template"
   | "artikel"
   | "event"
@@ -104,6 +105,36 @@ export type MaintenanceSite = {
   sslExpiry: string;
 };
 
+export type EstimatorPricingType = "fixed" | "per_unit" | "monthly";
+
+export type EstimatorBase = {
+  id: string;
+  name: string;
+  description: string;
+  basePrice: number;
+  active: boolean;
+};
+
+export type EstimatorComponent = {
+  id: string;
+  name: string;
+  category: string;
+  description?: string;
+  pricingType: EstimatorPricingType;
+  price: number;
+  unitLabel?: string;
+  minQty?: number;
+  maxQty?: number;
+  defaultQty?: number;
+  active: boolean;
+};
+
+export type EstimatorConfig = {
+  bases: EstimatorBase[];
+  components: EstimatorComponent[];
+  disclaimer?: string;
+};
+
 export type LoginAttemptRecord = {
   count: number;
   blockedUntil: number | null;
@@ -117,6 +148,7 @@ export type AdminState = {
   events: AdminEvent[];
   portfolio: AdminPortfolio[];
   packages: EditablePackage[];
+  estimator: EstimatorConfig;
   maintenance: MaintenanceSite[];
   securityAttempts: Record<string, LoginAttemptRecord>;
 };

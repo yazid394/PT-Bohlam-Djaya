@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Globe, LogOut, Menu, Moon, Sun } from "lucide-react";
 import { ADMIN_THEME_KEY, INITIAL_PACKAGES } from "@/data/admin-seed";
+import { ESTIMATOR_STORAGE_KEY, INITIAL_ESTIMATOR_CONFIG } from "@/data/estimator";
 import type {
   AdminArticle,
   AdminEvent,
@@ -14,6 +15,7 @@ import type {
   AdminState,
   AdminTemplate,
   EditablePackage,
+  EstimatorConfig,
   KanbanStatus,
   KanbanTask,
   MaintenanceSite,
@@ -36,6 +38,7 @@ import {
   MaintenanceView,
   TeamView,
 } from "@/components/admin/views/TeamFinanceMaintViews";
+import { EstimatorView } from "@/components/admin/views/EstimatorView";
 
 const EMPTY_STATE: AdminState = {
   orders: [],
@@ -45,6 +48,7 @@ const EMPTY_STATE: AdminState = {
   events: [],
   portfolio: [],
   packages: INITIAL_PACKAGES,
+  estimator: INITIAL_ESTIMATOR_CONFIG,
   maintenance: [],
   securityAttempts: {},
 };
@@ -90,7 +94,20 @@ export function AdminDashboard() {
         setDbError(result.message || "Gagal memuat data dari MongoDB.");
         return;
       }
-      setState(result.state);
+      let nextState = result.state;
+      // Local override (no-DB mode): allow estimator config to persist in browser.
+      try {
+        const raw = window.localStorage.getItem(ESTIMATOR_STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw) as EstimatorConfig;
+          if (parsed && Array.isArray(parsed.bases) && Array.isArray(parsed.components)) {
+            nextState = { ...nextState, estimator: parsed };
+          }
+        }
+      } catch {
+        // ignore local override errors
+      }
+      setState(nextState);
     } catch {
       setDbError("Koneksi ke server database terganggu.");
     } finally {
@@ -304,6 +321,33 @@ export function AdminDashboard() {
     setState((prev) => ({ ...prev, packages: INITIAL_PACKAGES }));
     void sync(callResourceApi({ action: "reset_packages" }), () =>
       setState((prev) => ({ ...prev, packages: prevPackages }))
+    );
+  };
+
+  const handleUpdateEstimator = (config: EstimatorConfig) => {
+    const prevEstimator = state.estimator;
+    setState((prev) => ({ ...prev, estimator: config }));
+    try {
+      window.localStorage.setItem(ESTIMATOR_STORAGE_KEY, JSON.stringify(config));
+    } catch {
+      // ignore storage errors
+    }
+    void sync(
+      callResourceApi({ collection: "settings", action: "update_estimator", data: config }),
+      () => setState((prev) => ({ ...prev, estimator: prevEstimator }))
+    );
+  };
+
+  const handleResetEstimator = () => {
+    const prevEstimator = state.estimator;
+    setState((prev) => ({ ...prev, estimator: INITIAL_ESTIMATOR_CONFIG }));
+    try {
+      window.localStorage.setItem(ESTIMATOR_STORAGE_KEY, JSON.stringify(INITIAL_ESTIMATOR_CONFIG));
+    } catch {
+      // ignore storage errors
+    }
+    void sync(callResourceApi({ action: "reset_estimator" }), () =>
+      setState((prev) => ({ ...prev, estimator: prevEstimator }))
     );
   };
 
@@ -527,6 +571,14 @@ export function AdminDashboard() {
                   packages={state.packages}
                   onUpdatePackage={handleUpdatePackage}
                   onResetPackages={handleResetPackages}
+                />
+              )}
+              {activeSection === "estimator" && (
+                <EstimatorView
+                  isDark={isDark}
+                  config={state.estimator}
+                  onUpdateConfig={handleUpdateEstimator}
+                  onResetConfig={handleResetEstimator}
                 />
               )}
               {activeSection === "template" && (

@@ -7,6 +7,7 @@ import { SITE_CONTACT } from "@/data/site";
 
 const NAV_LINKS = [
   { label: "Layanan", href: "#layanan" },
+  { label: "Estimasi", href: "#estimasi" },
   { label: "Cara Kerja", href: "#cara-kerja" },
   { label: "Hasil Karya", href: "#hasil-karya" },
   { label: "Pendiri", href: "#pendiri" },

@@ -35,6 +35,13 @@ const ALLOWED_SERVICES = new Set<string>([
   "Konsultasi",
 ]);
 
+function isAllowedService(service: string) {
+  if (ALLOWED_SERVICES.has(service)) return true;
+  // Allow estimator-generated labels (dynamic price/name) while keeping input bounded.
+  if (/^Estimasi Custom[:\s-].{0,120}$/i.test(service)) return true;
+  return false;
+}
+
 function getClientIp(request: Request) {
   const xff = request.headers.get("x-forwarded-for");
   if (xff) {
@@ -228,7 +235,7 @@ export async function POST(request: Request) {
     fieldErrors.push("email");
     messages.push(locale === "en" ? "Email format is invalid." : "Format email tidak valid.");
   }
-  if (!service || !ALLOWED_SERVICES.has(service)) {
+  if (!service || !isAllowedService(service)) {
     fieldErrors.push("service");
     messages.push(locale === "en" ? "Selected package is not recognized." : "Pilihan paket tidak dikenali.");
   }

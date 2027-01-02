@@ -1,4 +1,5 @@
 import { SERVICE_PACKAGES } from "@/data/packages";
+import { INITIAL_ESTIMATOR_CONFIG } from "@/data/estimator";
 import type { AdminState, EditablePackage } from "@/types/admin";
 
 export const ADMIN_STORAGE_KEY = "bohlam-djaya-admin-state-v1";
@@ -188,6 +189,7 @@ export const INITIAL_ADMIN_STATE: AdminState = {
     },
   ],
   packages: INITIAL_PACKAGES,
+  estimator: INITIAL_ESTIMATOR_CONFIG,
   maintenance: [
     {
       id: "mnt-1",

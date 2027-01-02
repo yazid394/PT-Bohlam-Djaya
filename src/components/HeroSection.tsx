@@ -175,6 +175,17 @@ export function HeroSection() {
               >
                 Diskusi via WhatsApp
               </a>
+              <button
+                type="button"
+                onClick={() => goTo("#estimasi")}
+                className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full border-[1.5px] border-[#0F172A]/20 bg-[#FEF9E7] px-5 py-3.5 text-[14px] font-semibold text-[#0F172A] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#0F172A]/40 sm:px-6 sm:text-[15px]"
+              >
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M7 7h10v10" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                  <path d="M7 17 17 7" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+                </svg>
+                Hitung Estimasi
+              </button>
             </motion.div>
 
             <motion.div

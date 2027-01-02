@@ -185,6 +185,29 @@ export function PricingSection({ onSelectPackage }: Props) {
             </p>
           </div>
         </motion.div>
+
+        <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-2xl border border-[#2563EB]/15 bg-[#EFF6FF] p-5 sm:flex-row sm:items-center sm:p-6">
+          <div>
+            <p className="text-[15px] font-semibold text-[#0F172A]">Mau rakit fitur sendiri?</p>
+            <p className="mt-1 text-[14px] leading-7 text-[#475569]">Gunakan kalkulator estimasi untuk pilih komponen yang kamu butuhkan dan lihat perkiraan biayanya langsung.</p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              if (lenis) { lenis.scrollTo("#estimasi", { offset: -84, duration: 1.1 }); return; }
+              const el = document.querySelector("#estimasi");
+              if (el instanceof HTMLElement) {
+                const top = el.getBoundingClientRect().top + window.scrollY - 84;
+                window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+              } else {
+                el?.scrollIntoView({ behavior: "smooth", block: "start" });
+              }
+            }}
+            className="inline-flex shrink-0 items-center justify-center rounded-full bg-[#0F172A] px-5 py-3 text-[14px] font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#1E293B]"
+          >
+            Buka Kalkulator Estimasi
+          </button>
+        </div>
       </div>
     </section>
   );

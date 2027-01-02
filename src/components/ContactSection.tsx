@@ -8,6 +8,8 @@ import { SITE_CONTACT } from "@/data/site";
 type Props = {
   selectedPackageId?: string;
   selectionTimestamp?: number;
+  estimatePrefill?: { service: string; message: string } | null;
+  estimateTimestamp?: number;
 };
 
 type FormState = {
@@ -71,7 +73,7 @@ function buildWeb3FormsMessage(params: {
   ].join("\n");
 }
 
-export function ContactSection({ selectedPackageId, selectionTimestamp }: Props) {
+export function ContactSection({ selectedPackageId, selectionTimestamp, estimatePrefill, estimateTimestamp }: Props) {
   const [form, setForm] = useState<FormState>(INITIAL);
   const [botcheck, setBotcheck] = useState(false);
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
@@ -81,6 +83,7 @@ export function ContactSection({ selectedPackageId, selectionTimestamp }: Props)
   const [highlightPackage, setHighlightPackage] = useState(false);
   const [cooldownUntil, setCooldownUntil] = useState(0);
   const [cooldownLeft, setCooldownLeft] = useState(0);
+  const [customServiceOption, setCustomServiceOption] = useState<string | null>(null);
 
   useEffect(() => {
     if (cooldownUntil <= Date.now()) {
@@ -97,11 +100,17 @@ export function ContactSection({ selectedPackageId, selectionTimestamp }: Props)
   }, [cooldownUntil]);
 
   const packageOptions = useMemo(
-    () => [
-      ...SERVICE_PACKAGES.map((p) => ({ value: p.id, label: `${p.name} (${p.price})` })),
-      { value: "belum-yakin", label: DEFAULT_SERVICE },
-    ],
-    []
+    () => {
+      const base = [
+        ...SERVICE_PACKAGES.map((p) => ({ value: p.id, label: `${p.name} (${p.price})` })),
+        { value: "belum-yakin", label: DEFAULT_SERVICE },
+      ];
+      if (customServiceOption && !base.some((o) => o.value === customServiceOption)) {
+        base.splice(base.length - 1, 0, { value: customServiceOption, label: customServiceOption });
+      }
+      return base;
+    },
+    [customServiceOption]
   );
 
   const selectedPackageLabel = useMemo(() => {
@@ -120,6 +129,20 @@ export function ContactSection({ selectedPackageId, selectionTimestamp }: Props)
     const t = window.setTimeout(() => setHighlightPackage(false), 1200);
     return () => window.clearTimeout(t);
   }, [selectedPackageId, selectionTimestamp, packageOptions]);
+
+  useEffect(() => {
+    if (!estimatePrefill) return;
+    const serviceValue = estimatePrefill.service.trim() || "Estimasi Custom";
+    setCustomServiceOption(serviceValue);
+    setForm((p) => ({
+      ...p,
+      service: serviceValue,
+      message: estimatePrefill.message || p.message,
+    }));
+    setHighlightPackage(true);
+    const t = window.setTimeout(() => setHighlightPackage(false), 1200);
+    return () => window.clearTimeout(t);
+  }, [estimatePrefill, estimateTimestamp]);
 
   const onChange = (key: keyof FormState, value: string) => {
     setForm((p) => ({ ...p, [key]: value }));
